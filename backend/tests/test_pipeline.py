@@ -391,3 +391,33 @@ def test_api_root_health_and_unconfigured_errors():
     )
     assert reg.status_code == 503
     assert reg.json()["error"] == "configuration_error"
+
+
+@pytest.mark.asyncio
+async def test_render_free_api_embeddings_and_atlas_cosine(monkeypatch):
+    from app.core.exceptions import ConfigurationError
+    from app.services.embedding_service import EmbeddingService
+    from app.services.vector_store_service import _cosine_search_sync
+
+    # 1. API embedding mode fails honestly with ConfigurationError when key is missing
+    monkeypatch.setenv("EMBEDDING_PROVIDER", "api")
+    monkeypatch.setenv("EMBEDDING_API_KEY", "")
+    get_settings.cache_clear()
+    svc = EmbeddingService()
+    with pytest.raises(ConfigurationError):
+        await svc.embed_texts(["def hello(): return 1"])
+
+    # 2. Atlas exact cosine fallback ranks matching vector first
+    docs = [
+        {"chunk_id": "a", "repo_id": "r1", "file_path": "a.py", "language": "python", "start_line": 1, "end_line": 3, "code": "a", "embedding": [1.0, 0.0, 0.0]},
+        {"chunk_id": "b", "repo_id": "r1", "file_path": "b.py", "language": "python", "start_line": 1, "end_line": 3, "code": "b", "embedding": [0.0, 1.0, 0.0]},
+    ]
+    res = _cosine_search_sync([0.9, 0.1, 0.0], docs, top_k=2)
+    assert len(res) == 2
+    assert res[0]["chunk_id"] == "a"
+    assert res[0]["dense_score"] > res[1]["dense_score"]
+
+    # 3. Slim Render requirements exclude heavy local PyTorch stack
+    req_render = (BACKEND_DIR / "requirements-render.txt").read_text(encoding="utf-8").lower()
+    for heavy_pkg in ("torch==", "sentence-transformers==", "transformers==", "scipy=="):
+        assert heavy_pkg not in req_render

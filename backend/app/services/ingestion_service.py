@@ -20,7 +20,7 @@ from app.services.embedding_service import embedding_service
 from app.services.graph_service import rebuild_and_store_graph
 from app.services.parser_service import detect_language, parser_service
 from app.services.progress_bus import progress_bus
-from app.services.qdrant_service import qdrant_service
+from app.services.vector_store_service import vector_store_service
 
 logger = logging.getLogger(__name__)
 
@@ -254,7 +254,7 @@ async def run_ingestion_job(*, repo_id: str, owner_id: str, incremental: bool = 
                 existing_map[doc["path"]] = doc.get("sha", "")
         else:
             # Full re-index: wipe prior vectors & file/chunk docs for clean rebuild
-            await qdrant_service.delete_repo_vectors(repo_id=repo_id, owner_id=owner_id)
+            await vector_store_service.delete_repo_vectors(repo_id=repo_id, owner_id=owner_id)
             await db.repo_files.delete_many({"repo_id": repo_id})
             await db.code_chunks.delete_many({"repo_id": repo_id})
 
@@ -277,7 +277,7 @@ async def run_ingestion_job(*, repo_id: str, owner_id: str, incremental: bool = 
         # Remove deleted/modified file records & Qdrant vectors first
         paths_to_purge = deleted_paths + [e["path"] for e in to_modify]
         if paths_to_purge:
-            await qdrant_service.delete_file_vectors(repo_id=repo_id, owner_id=owner_id, file_paths=paths_to_purge)
+            await vector_store_service.delete_file_vectors(repo_id=repo_id, owner_id=owner_id, file_paths=paths_to_purge)
             await db.code_chunks.delete_many({"repo_id": repo_id, "file_path": {"$in": paths_to_purge}})
         if deleted_paths:
             await db.repo_files.delete_many({"repo_id": repo_id, "path": {"$in": deleted_paths}})
@@ -491,10 +491,10 @@ async def run_ingestion_job(*, repo_id: str, owner_id: str, incremental: bool = 
                 job_id=job_id,
                 status="storing",
                 progress_percent=88,
-                stage=f"Storing {len(vectors)} vectors in Qdrant with repository isolation...",
+                stage=f"Storing {len(vectors)} vectors in {vector_store_service.provider} with repository isolation...",
             )
 
-            embeddings_stored = await qdrant_service.upsert_chunks(chunks=all_chunks, vectors=vectors)
+            embeddings_stored = await vector_store_service.upsert_chunks(chunks=all_chunks, vectors=vectors)
 
             # Persist chunks in MongoDB (used for BM25 lexical search and inspection)
             chunk_docs = [
@@ -548,8 +548,8 @@ async def run_ingestion_job(*, repo_id: str, owner_id: str, incremental: bool = 
         skipped_db = await db.repo_files.count_documents({"repo_id": repo_id, "indexing_status": "skipped"})
         total_vectors = total_chunks_db
         try:
-            total_vectors = await asyncio.to_thread(
-                qdrant_service.count_repo_vectors_sync, repo_id=repo_id, owner_id=owner_id
+            total_vectors = await vector_store_service.count_repo_vectors(
+                repo_id=repo_id, owner_id=owner_id
             )
         except Exception:
             pass

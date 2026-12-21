@@ -35,11 +35,15 @@ class Settings(BaseSettings):
     mongodb_uri: str = ""
     mongodb_db_name: str = "repopilot"
 
+    # Vector Store Selection: "qdrant" (default) or "atlas" (MongoDB Atlas persistent vectors)
+    vector_store_provider: str = "qdrant"
+
     # Qdrant
     qdrant_url: str = ""
     qdrant_api_key: str = ""
     qdrant_local_path: str = ""
     qdrant_collection_name: str = "repopilot_code_chunks"
+    atlas_vector_index_name: str = "repopilot_vector_index"
 
     # Groq LLM
     groq_api_key: str = ""
@@ -49,7 +53,11 @@ class Settings(BaseSettings):
     groq_temperature: float = 0.15
 
     # Embeddings & Reranking
+    # "local" uses Sentence Transformers (PyTorch); "api" uses any OpenAI-compatible /v1/embeddings API
+    embedding_provider: str = "local"
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+    embedding_api_url: str = "https://api.jina.ai/v1/embeddings"
+    embedding_api_key: str = ""
     embedding_device: str = "cpu"
     embedding_batch_size: int = 32
     enable_reranking: bool = True
@@ -103,6 +111,16 @@ class Settings(BaseSettings):
     @property
     def is_qdrant_configured(self) -> bool:
         return bool((self.qdrant_url and self.qdrant_url.strip()) or (self.qdrant_local_path and self.qdrant_local_path.strip()))
+
+    @property
+    def is_embedding_api_configured(self) -> bool:
+        return bool(self.embedding_api_key.strip() and self.embedding_api_url.strip())
+
+    @property
+    def is_vector_store_configured(self) -> bool:
+        if self.vector_store_provider.strip().lower() == "atlas":
+            return self.is_mongodb_configured
+        return self.is_qdrant_configured
 
     @property
     def is_github_oauth_configured(self) -> bool:

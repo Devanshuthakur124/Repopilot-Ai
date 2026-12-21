@@ -23,7 +23,7 @@ from app.schemas.repository import (
 )
 from app.services import github_service
 from app.services.ingestion_service import run_ingestion_job
-from app.services.qdrant_service import qdrant_service
+from app.services.vector_store_service import vector_store_service
 
 # Keep strong references to running background indexing tasks so GC never drops them.
 _active_tasks: dict[str, asyncio.Task[None]] = {}
@@ -226,8 +226,8 @@ async def delete_repository(repo_id: str, user: dict[str, Any]) -> dict[str, Any
         active.cancel()
 
     db = get_database()
-    # Delete vectors from Qdrant first for strict cleanup
-    await qdrant_service.delete_repo_vectors(repo_id=repo_id, owner_id=doc["owner_id"])
+    # Delete vectors from configured vector store first for strict cleanup
+    await vector_store_service.delete_repo_vectors(repo_id=repo_id, owner_id=doc["owner_id"])
 
     await db.code_chunks.delete_many({"repo_id": repo_id})
     await db.repo_files.delete_many({"repo_id": repo_id})

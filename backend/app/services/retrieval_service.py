@@ -11,7 +11,7 @@ from rank_bm25 import BM25Okapi
 from app.config import get_settings
 from app.db.mongodb import get_database
 from app.services.embedding_service import embedding_service
-from app.services.qdrant_service import qdrant_service
+from app.services.vector_store_service import vector_store_service
 
 logger = logging.getLogger(__name__)
 
@@ -193,7 +193,7 @@ async def hybrid_retrieve(
 
     if search_mode in {"hybrid", "dense"}:
         qvec = await embedding_service.embed_query(query)
-        dense_results = await qdrant_service.search(
+        dense_results = await vector_store_service.search(
             query_vector=qvec,
             repo_id=repo_id,
             owner_id=owner_id,

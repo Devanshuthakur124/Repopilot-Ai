@@ -141,6 +141,12 @@ class MongoManager:
             IndexModel([("owner_id", ASCENDING), ("created_at", DESCENDING)]),
             IndexModel([("repo_id", ASCENDING), ("created_at", DESCENDING)]),
         ])
+        await self._db.vector_chunks.create_indexes([
+            IndexModel([("repo_id", ASCENDING), ("chunk_id", ASCENDING)], unique=True),
+            IndexModel([("repo_id", ASCENDING), ("owner_id", ASCENDING)]),
+            IndexModel([("repo_id", ASCENDING), ("owner_id", ASCENDING), ("file_path", ASCENDING)]),
+            IndexModel([("repo_id", ASCENDING), ("owner_id", ASCENDING), ("language", ASCENDING)]),
+        ])
 
 
 mongo_manager = MongoManager()
