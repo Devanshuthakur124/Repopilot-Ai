@@ -14,6 +14,7 @@ import {
   Activity,
 } from 'lucide-react';
 import { BrandMark } from '../components/AppLayout';
+import { MonoBlockTrail } from '../components/MonoBlockTrail';
 
 const PIPELINE_STEPS = [
   { num: '01', label: 'GitHub Ingestion', desc: 'Single-archive fetch + OAuth private repos', icon: GitBranch },
@@ -88,32 +89,34 @@ export const LandingPage: React.FC = () => {
       </header>
 
       {/* Hero */}
-      <section className="bg-hairline-grid border-b border-[#E4E4DF]">
+      <section className="relative overflow-hidden bg-hairline-grid border-b border-[#E4E4DF]">
+        <MonoBlockTrail cellSize={48} className="z-0" />
+
         <div className="mx-auto max-w-6xl px-6 pt-24 pb-20 lg:pt-32 lg:pb-24">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: 'easeOut' }}
-            className="max-w-4xl"
-          >
-            <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-[#E4E4DF] bg-white px-3 py-1 font-mono text-[11px] text-[#52524E]">
+          <div className="max-w-4xl">
+            <div className="relative z-10 mb-8 inline-flex items-center gap-2 rounded-full border border-[#E4E4DF] bg-white px-3 py-1 font-mono text-[11px] text-[#52524E]">
               <span className="lime-dot" />
               Tree-sitter · Qdrant · Hybrid BM25 · Groq
             </div>
 
-            <h1 className="text-5xl font-medium tracking-[-0.04em] text-[#171717] sm:text-6xl lg:text-7xl leading-[1.02]">
+            <h1 className="relative z-10 pointer-events-none mix-blend-difference text-5xl font-medium tracking-[-0.04em] text-white sm:text-6xl lg:text-7xl leading-[1.02]">
               Navigate Code.
               <br />
-              <span className="text-[#787872]">Understand Everything.</span>
+              <span className="text-white/55">Understand Everything.</span>
             </h1>
 
-            <p className="mt-8 max-w-xl text-base leading-relaxed text-[#52524E]">
+            <p className="relative z-10 pointer-events-none mix-blend-difference mt-8 max-w-xl text-base leading-relaxed text-white/75">
               A minimal, code-aware intelligence platform for real GitHub repositories.
               Parse AST structure, index semantic chunks in Qdrant, run hybrid retrieval,
               and get answers grounded strictly in clickable file and line references.
             </p>
 
-            <div className="mt-10 flex flex-wrap items-center gap-3">
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, ease: 'easeOut' }}
+              className="relative z-20 mt-10 flex flex-wrap items-center gap-3"
+            >
               <Link to="/register" className="btn-primary px-6 py-3 text-sm">
                 Open Workspace
                 <ArrowRight className="h-4 w-4 stroke-[1.5]" />
@@ -121,8 +124,8 @@ export const LandingPage: React.FC = () => {
               <Link to="/login" className="btn-secondary px-6 py-3 text-sm">
                 Sign in
               </Link>
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
