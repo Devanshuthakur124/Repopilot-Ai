@@ -1,0 +1,50 @@
+# Web Framework
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.1
+python-multipart==0.0.20
+
+# HTTP & Async
+httpx==0.28.1
+sse-starlette==2.2.1
+
+# Database
+motor==3.6.0
+pymongo==4.9.2
+
+# Security & Auth
+PyJWT==2.10.1
+bcrypt==4.2.1
+cryptography==44.0.0
+email-validator==2.2.0
+
+# Vector DB & Retrieval
+qdrant-client==1.12.2
+rank-bm25==0.2.2
+numpy==1.26.4
+
+# Embeddings & Reranking
+sentence-transformers==3.3.1
+
+# Code Parsing (Tree-sitter 0.23+ ABI)
+tree-sitter==0.23.2
+tree-sitter-python==0.23.6
+tree-sitter-java==0.23.5
+tree-sitter-javascript==0.23.1
+tree-sitter-typescript==0.23.2
+tree-sitter-c==0.23.4
+tree-sitter-cpp==0.23.4
+tree-sitter-html==0.23.2
+tree-sitter-css==0.23.2
+tree-sitter-go==0.23.4
+
+# LLM Integration (Groq)
+groq==0.13.1
+
+# Utilities
+python-dotenv==1.0.1
+
+# Testing
+pytest==8.3.4
+pytest-asyncio==0.25.0
