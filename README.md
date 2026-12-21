@@ -144,18 +144,22 @@ Tests verify security utilities, SSRF guards, prompt sanitization, Tree-sitter p
 
 ## Cloud Deployment
 
-### Option 1: Render Free Tier (\$0 / No Credit Card)
-The included [render.yaml](render.yaml) is pre-configured to run comfortably inside Render Free's **512 MB RAM** limit using:
-- `backend/requirements-render.txt` (excludes PyTorch / `sentence-transformers` / `transformers` / `scipy`)
-- `EMBEDDING_PROVIDER=api` with any OpenAI-compatible `/v1/embeddings` API (default: Jina AI `https://api.jina.ai/v1/embeddings` with `jina-embeddings-v3`, or Hugging Face Router `https://router.huggingface.co/v1/embeddings`)
-- `VECTOR_STORE_PROVIDER=atlas` (stores vectors persistently in your existing free MongoDB Atlas M0 `vector_chunks` collection — no Qdrant Cloud card or ephemeral local disk required)
-- `ENABLE_RERANKING=false` (keeps hybrid dense + BM25 RRF retrieval fast in low RAM)
+### Option 1: Single-Service Render Free Tier (\$0 / No Credit Card)
+The root [Dockerfile](Dockerfile) and [render.yaml](render.yaml) deploy **both** the React frontend and FastAPI backend inside **one single Render Free Web Service** (fits comfortably in 512 MB RAM, no CORS headaches, same-origin `/api`):
+- Builds `frontend/` with `VITE_API_URL=/api` into `/app/static`
+- Installs `backend/requirements-render.txt` (excludes PyTorch / `sentence-transformers` / `transformers` / `scipy`)
+- Uses `EMBEDDING_PROVIDER=api` (default: Jina AI `https://api.jina.ai/v1/embeddings` with `jina-embeddings-v3`, or Hugging Face Router `https://router.huggingface.co/v1/embeddings`)
+- Uses `VECTOR_STORE_PROVIDER=atlas` (stores vectors persistently in your existing free MongoDB Atlas M0 `vector_chunks` collection — no Qdrant Cloud card or ephemeral local disk required)
+- Sets `ENABLE_RERANKING=false` (keeps hybrid dense + BM25 RRF retrieval fast in low RAM)
 
 **Steps:**
 1. Push your repo to GitHub.
-2. Go to https://dashboard.render.com → **New** → **Blueprint** → select your GitHub repo.
-3. Fill in the prompted secrets: `MONGODB_URI`, `GROQ_API_KEY`, `EMBEDDING_API_KEY` (free key from https://jina.ai/embeddings/), `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `FRONTEND_URL`, `CORS_ORIGINS`, `GITHUB_OAUTH_REDIRECT_URI`, and `VITE_API_URL`.
-4. After both services deploy, update `FRONTEND_URL`, `CORS_ORIGINS`, `VITE_API_URL`, `GITHUB_OAUTH_REDIRECT_URI`, and your GitHub OAuth App's **Authorization callback URL** to your `https://*.onrender.com` URLs.
+2. Go to https://dashboard.render.com → **New** → **Web Service** (or **New → Blueprint**) → select `Devanshuthakur124/Repopilot-Ai`, Runtime: **Docker**, Plan: **Free**.
+3. Fill in the env vars: `MONGODB_URI`, `GROQ_API_KEY`, `EMBEDDING_API_KEY` (free key from https://jina.ai/embeddings/), `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, and (once Render assigns your single URL `https://<your-app>.onrender.com`):
+   - `FRONTEND_URL=https://<your-app>.onrender.com`
+   - `CORS_ORIGINS=https://<your-app>.onrender.com`
+   - `GITHUB_OAUTH_REDIRECT_URI=https://<your-app>.onrender.com/api/github/oauth/callback`
+4. Update your GitHub OAuth App's **Authorization callback URL** to `https://<your-app>.onrender.com/api/github/oauth/callback`.
 
 *(Optional Atlas Vector Search index: RepoPilot automatically falls back to exact NumPy cosine similarity over stored MongoDB vectors if no search index exists. To enable native HNSW `$vectorSearch` in Atlas UI → **Search & Vector Search** → create index `repopilot_vector_index` on `repopilot.vector_chunks` with `embedding` (`numDimensions`: match your model, e.g. `1024` for `jina-embeddings-v3`, `similarity`: `"cosine"`) and filter fields `repo_id`, `owner_id`, `language`, `file_path`.)*
 

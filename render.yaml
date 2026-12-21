@@ -1,21 +1,16 @@
 # ==============================================================================
-# RepoPilot AI - Render Free Tier Blueprint ($0 / No Credit Card Required)
-# Uses slim requirements-render.txt (no PyTorch) + API embeddings + MongoDB Atlas
-# persistent vector storage so the backend stays comfortably inside 512 MB RAM.
+# RepoPilot AI - Single-Service Render Free Blueprint ($0 / No Credit Card)
+# Serves BOTH the React SPA and FastAPI /api/* from one Docker Web Service.
 # ==============================================================================
 
 services:
   - type: web
-    name: repopilot-ai-backend
-    runtime: python
+    name: repopilot-ai
+    runtime: docker
     plan: free
-    rootDir: backend
-    buildCommand: pip install -r requirements-render.txt
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
     envVars:
-      - key: PYTHON_VERSION
-        value: 3.12.2
       - key: ENVIRONMENT
         value: production
       - key: VECTOR_STORE_PROVIDER
@@ -61,17 +56,3 @@ services:
         sync: false
       - key: QDRANT_API_KEY
         sync: false
-
-  - type: web
-    name: repopilot-ai-frontend
-    runtime: static
-    rootDir: frontend
-    buildCommand: npm ci && npm run build
-    staticPublishPath: dist
-    envVars:
-      - key: VITE_API_URL
-        sync: false
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
