@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { BrandMark } from '../components/AppLayout';
 import { MonoBlockTrail } from '../components/MonoBlockTrail';
+import { SiteFooter } from '../components/SiteFooter';
 
 const PIPELINE_STEPS = [
   { num: '01', label: 'GitHub Ingestion', desc: 'Single-archive fetch + OAuth private repos', icon: GitBranch },
@@ -211,16 +212,7 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-[#E4E4DF] bg-white py-8">
-        <div className="mx-auto max-w-6xl px-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[#787872]">
-          <div className="flex items-center gap-2">
-            <BrandMark />
-            <span className="font-mono text-[#171717]">RepoPilot AI</span>
-          </div>
-          <span>FastAPI · React · TypeScript · Tree-sitter · Qdrant · MongoDB · Groq</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 };

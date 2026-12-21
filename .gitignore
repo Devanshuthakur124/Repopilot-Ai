@@ -1,6 +1,7 @@
 # Environment & secrets
 .env
 .env.local
+.env.render
 .env.*.local
 *.pem
 *.key

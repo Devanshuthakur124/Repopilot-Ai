@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { extractErrorMessage, githubApi } from '../services/api';
 import { BrandMark } from '../components/AppLayout';
 import { MonoBlockTrail } from '../components/MonoBlockTrail';
+import { SiteFooter } from '../components/SiteFooter';
 
 interface AuthPageProps {
   mode: 'login' | 'register';
@@ -91,8 +92,9 @@ export const AuthPage: React.FC<AuthPageProps> = ({ mode }) => {
       </div>
 
       {/* Right form */}
-      <div className="flex items-center justify-center p-6 sm:p-10 bg-white">
-        <div className="w-full max-w-sm">
+      <div className="flex flex-col justify-between bg-white">
+        <div className="flex-1 flex items-center justify-center p-6 sm:p-10">
+          <div className="w-full max-w-sm">
           <div className="mb-8 lg:hidden flex items-center gap-2.5">
             <BrandMark />
             <span className="text-sm font-semibold text-[#171717]">RepoPilot AI</span>
@@ -204,7 +206,9 @@ export const AuthPage: React.FC<AuthPageProps> = ({ mode }) => {
               </>
             )}
           </p>
+          </div>
         </div>
+        <SiteFooter compact />
       </div>
     </div>
   );

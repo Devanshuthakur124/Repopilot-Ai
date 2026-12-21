@@ -17,6 +17,7 @@ import { useAuth } from '../context/AuthContext';
 import { useRepositories } from '../context/RepoContext';
 import { StatusBadge } from './StatusBadge';
 import { RepoPilotLogo } from './RepoPilotLogo';
+import { SiteFooter } from './SiteFooter';
 
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Overview', icon: LayoutDashboard },
@@ -183,6 +184,7 @@ export const AppLayout: React.FC = () => {
         <main className="flex-1 p-5 lg:px-8 lg:py-8 max-w-[1440px] w-full mx-auto">
           <Outlet />
         </main>
+        <SiteFooter compact />
       </div>
     </div>
   );
