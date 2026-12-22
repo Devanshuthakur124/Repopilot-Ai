@@ -7,9 +7,11 @@
   body,
   #root {
     min-height: 100%;
+    overflow-x: hidden;
     background-color: #F8F8F6;
     color: #171717;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-tap-highlight-color: transparent;
   }
 
   /* Restrained minimal scrollbars */
@@ -49,7 +51,7 @@
     @apply inline-flex items-center justify-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium text-[#52524E] transition-colors hover:bg-[#EFEFEB] hover:text-[#171717] disabled:opacity-40;
   }
   .input-field {
-    @apply w-full rounded-md border border-[#E4E4DF] bg-white px-3.5 py-2.5 text-sm text-[#171717] placeholder-[#9B9B94] transition-colors focus:border-[#171717] focus:outline-none focus:ring-2 focus:ring-[#C8F169]/60;
+    @apply w-full rounded-md border border-[#E4E4DF] bg-white px-3.5 py-2.5 text-base sm:text-sm text-[#171717] placeholder-[#9B9B94] transition-colors focus:border-[#171717] focus:outline-none focus:ring-2 focus:ring-[#C8F169]/60;
   }
   .badge {
     @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium border border-[#E4E4DF] bg-[#F8F8F6] text-[#52524E];

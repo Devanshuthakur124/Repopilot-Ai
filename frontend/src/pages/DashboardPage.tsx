@@ -85,12 +85,12 @@ export const DashboardPage: React.FC = () => {
       {/* KPIs */}
       <div className="grid grid-cols-2 border-t border-l border-[#E4E4DF] lg:grid-cols-4 bg-white rounded-lg overflow-hidden">
         {kpis.map(({ label, value, icon: Icon }) => (
-          <div key={label} className="border-r border-b border-[#E4E4DF] p-6">
-            <div className="flex items-center justify-between text-[#787872]">
-              <span className="text-xs font-medium">{label}</span>
-              <Icon className="h-4 w-4 stroke-[1.5]" />
+          <div key={label} className="border-r border-b border-[#E4E4DF] p-4 sm:p-6">
+            <div className="flex items-center justify-between text-[#787872] gap-2">
+              <span className="text-[11px] sm:text-xs font-medium truncate">{label}</span>
+              <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 stroke-[1.5]" />
             </div>
-            <p className="mt-4 font-mono text-3xl font-medium tracking-tight text-[#171717]">
+            <p className="mt-3 sm:mt-4 font-mono text-2xl sm:text-3xl font-medium tracking-tight text-[#171717]">
               {value.toLocaleString()}
             </p>
           </div>

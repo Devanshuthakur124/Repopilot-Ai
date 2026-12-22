@@ -138,6 +138,9 @@ export const ExplorerPage: React.FC = () => {
   const repo = repositories.find((r) => r.id === repoId) || null;
 
   const [activeTab, setActiveTab] = useState<'code' | 'graph'>('code');
+  const [mobilePane, setMobilePane] = useState<'files' | 'code' | 'outline'>(() =>
+    searchParams.get('file') ? 'code' : 'files'
+  );
   const [tree, setTree] = useState<FileTreeNode[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
@@ -181,6 +184,7 @@ export const ExplorerPage: React.FC = () => {
   const openFile = async (path: string, startLine?: number, endLine?: number) => {
     if (!repoId) return;
     setActiveTab('code');
+    setMobilePane('code');
     setError(null);
     setSummaryText(null);
     setLoadingFile(true);
@@ -332,22 +336,48 @@ export const ExplorerPage: React.FC = () => {
           </div>
         )
       ) : (
-        /* Unified IDE Frame */
-        <div className="mono-panel overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[650px] max-h-[78vh]">
-          {/* File Tree */}
-          <div className="lg:col-span-3 flex flex-col border-b lg:border-b-0 lg:border-r border-[#E4E4DF] bg-[#F8F8F6]/60 overflow-hidden">
-            <div className="border-b border-[#E4E4DF] p-2.5">
-              <div className="relative">
-                <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#A3A39C]" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search files…"
-                  className="w-full rounded-md border border-[#E4E4DF] bg-white py-1.5 pl-8 pr-2.5 text-xs font-mono text-[#171717] placeholder-[#A3A39C] focus:border-[#171717] focus:outline-none"
-                />
+        /* Unified IDE Frame (tabbed single-pane on mobile, 3-pane on lg+) */
+        <div className="space-y-3">
+          {/* Mobile Pane Switcher */}
+          <div className="grid grid-cols-3 rounded-md border border-[#E4E4DF] bg-white p-0.5 lg:hidden">
+            {([
+              { id: 'files', label: 'Files' },
+              { id: 'code', label: 'Code' },
+              { id: 'outline', label: `Outline (${fileDetail?.symbols.length ?? 0})` },
+            ] as const).map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setMobilePane(tab.id)}
+                className={`rounded py-1.5 text-xs font-medium transition-colors ${
+                  mobilePane === tab.id
+                    ? 'bg-[#171717] text-white'
+                    : 'text-[#666662] hover:text-[#171717]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="mono-panel overflow-hidden grid grid-cols-1 lg:grid-cols-12 h-[calc(100dvh-16rem)] min-h-[420px] lg:h-auto lg:min-h-[650px] lg:max-h-[78vh]">
+            {/* File Tree */}
+            <div
+              className={`lg:col-span-3 flex-col border-b lg:border-b-0 lg:border-r border-[#E4E4DF] bg-[#F8F8F6]/60 overflow-hidden ${
+                mobilePane === 'files' ? 'flex' : 'hidden lg:flex'
+              }`}
+            >
+              <div className="border-b border-[#E4E4DF] p-2.5">
+                <div className="relative">
+                  <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#A3A39C]" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search files…"
+                    className="w-full rounded-md border border-[#E4E4DF] bg-white py-1.5 pl-8 pr-2.5 text-base sm:text-xs font-mono text-[#171717] placeholder-[#A3A39C] focus:border-[#171717] focus:outline-none"
+                  />
+                </div>
               </div>
-            </div>
             <div className="flex-1 overflow-y-auto p-2 space-y-0.5">
               {tree.length === 0 ? (
                 <p className="py-8 text-center font-mono text-xs text-[#787872]">
@@ -370,7 +400,11 @@ export const ExplorerPage: React.FC = () => {
           </div>
 
           {/* Code Editor Pane */}
-          <div className="lg:col-span-6 flex flex-col overflow-hidden bg-white">
+          <div
+            className={`lg:col-span-6 flex-col overflow-hidden bg-white ${
+              mobilePane === 'code' ? 'flex' : 'hidden lg:flex'
+            }`}
+          >
             {loadingFile ? (
               <div className="flex-1 flex items-center justify-center font-mono text-xs text-[#787872]">
                 <Loader2 className="h-4 w-4 animate-spin mr-2 text-[#171717]" /> Opening file…
@@ -475,7 +509,11 @@ export const ExplorerPage: React.FC = () => {
           </div>
 
           {/* AST Outline Pane */}
-          <div className="lg:col-span-3 flex flex-col border-t lg:border-t-0 lg:border-l border-[#E4E4DF] bg-[#F8F8F6]/60 overflow-hidden">
+          <div
+            className={`lg:col-span-3 flex-col border-t lg:border-t-0 lg:border-l border-[#E4E4DF] bg-[#F8F8F6]/60 overflow-hidden ${
+              mobilePane === 'outline' ? 'flex' : 'hidden lg:flex'
+            }`}
+          >
             <div className="border-b border-[#E4E4DF] px-4 py-3 flex items-center justify-between">
               <span className="section-kicker">Outline</span>
               <span className="font-mono text-[10px] text-[#787872]">
@@ -535,6 +573,7 @@ export const ExplorerPage: React.FC = () => {
                 </div>
               )}
             </div>
+          </div>
           </div>
         </div>
       )}

@@ -105,7 +105,7 @@ export const DependencyGraphView: React.FC<Props> = ({ graph, onSelectFile }) =>
       </div>
 
       <div className="mono-panel overflow-hidden p-2">
-        <svg viewBox="0 0 900 520" className="w-full h-[460px] bg-[#F8F8F6] rounded-md">
+        <svg viewBox="0 0 900 520" className="w-full h-[300px] sm:h-[460px] bg-[#F8F8F6] rounded-md">
           <defs>
             <marker
               id="arrow-mono"

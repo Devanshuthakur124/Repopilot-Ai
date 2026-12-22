@@ -76,7 +76,11 @@ export const ComparePage: React.FC = () => {
           <input type="checkbox" checked={includeAI} onChange={(e) => setIncludeAI(e.target.checked)} className="accent-[#171717]" />
           Include AI analysis
         </label>
-        <button disabled={loading || !repoA || !repoB || repoA === repoB} onClick={handleCompare} className="btn-primary text-xs py-2.5 px-5">
+        <button
+          disabled={loading || !repoA || !repoB || repoA === repoB}
+          onClick={handleCompare}
+          className="btn-primary text-xs py-2.5 px-5 w-full sm:w-auto"
+        >
           {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <GitCompare className="h-3.5 w-3.5 stroke-[1.5]" />}
           Compare
         </button>
@@ -91,8 +95,8 @@ export const ComparePage: React.FC = () => {
 
       {result && (
         <div className="space-y-6">
-          <div className="mono-panel overflow-hidden">
-            <table className="w-full text-xs">
+          <div className="mono-panel overflow-x-auto">
+            <table className="w-full text-xs whitespace-nowrap">
               <thead>
                 <tr className="border-b border-[#E4E4DF] bg-[#F8F8F6] text-left font-mono text-[10px] uppercase tracking-wider text-[#787872]">
                   <th className="px-5 py-3 font-medium">Metric</th>

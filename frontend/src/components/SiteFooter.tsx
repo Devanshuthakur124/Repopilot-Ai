@@ -10,8 +10,8 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ compact = false }) => {
 
   if (compact) {
     return (
-      <footer className="border-t border-[#E4E4DF] bg-[#F8F8F6]/70 px-6 py-4 text-[11px] text-[#787872]">
-        <div className="mx-auto max-w-[1440px] flex flex-wrap items-center justify-between gap-2">
+      <footer className="border-t border-[#E4E4DF] bg-[#F8F8F6]/70 px-4 sm:px-6 py-4 text-[11px] text-[#787872]">
+        <div className="mx-auto max-w-[1440px] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
           <p className="font-mono text-[#52524E]">
             © {year} RepoPilot AI · Devanshu Thakur. All rights reserved.
           </p>

@@ -138,7 +138,7 @@ export const IndexingProgressPage: React.FC = () => {
             <ArrowLeft className="h-3.5 w-3.5 stroke-[1.5]" /> Repositories
           </Link>
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-2xl sm:text-3xl font-medium font-mono tracking-tight text-[#171717]">
+            <h1 className="text-xl sm:text-3xl font-medium font-mono tracking-tight text-[#171717] break-all">
               {repo?.full_name || 'Indexing Progress'}
             </h1>
             {repo && <StatusBadge status={repo.status} />}
@@ -276,7 +276,7 @@ export const IndexingProgressPage: React.FC = () => {
             <p className="text-xs text-[#787872] py-8 text-center">No jobs recorded yet.</p>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-xs">
+              <table className="w-full text-xs whitespace-nowrap">
                 <thead>
                   <tr className="border-b border-[#E4E4DF] text-left font-mono text-[10px] uppercase tracking-wider text-[#787872]">
                     <th className="py-2 pr-3 font-medium">Mode</th>

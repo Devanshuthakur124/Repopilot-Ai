@@ -146,7 +146,7 @@ export const RepositoriesPage: React.FC = () => {
       </div>
 
       {/* Connect Form */}
-      <div className="mono-panel p-6">
+      <div className="mono-panel p-4 sm:p-6">
         <p className="section-kicker mb-4">Connect Repository URL</p>
 
         {error && (
@@ -170,7 +170,7 @@ export const RepositoriesPage: React.FC = () => {
               value={repoUrl}
               onChange={(e) => setRepoUrl(e.target.value)}
               placeholder="https://github.com/owner/repository"
-              className="input-field font-mono text-xs"
+              className="input-field font-mono text-base sm:text-xs"
             />
           </div>
           <div className="md:col-span-2">
@@ -179,7 +179,7 @@ export const RepositoriesPage: React.FC = () => {
               value={branch}
               onChange={(e) => setBranch(e.target.value)}
               placeholder="branch (auto)"
-              className="input-field font-mono text-xs"
+              className="input-field font-mono text-base sm:text-xs"
             />
           </div>
           <div className="md:col-span-3">
@@ -283,15 +283,20 @@ export const RepositoriesPage: React.FC = () => {
                     <StatusBadge status={repo.status} />
                   </div>
 
-                  {/* Geometric hairline stats row */}
-                  <div className="grid grid-cols-4 border border-[#E4E4DF] rounded-md divide-x divide-[#E4E4DF] bg-[#F8F8F6]">
+                  {/* Geometric hairline stats row (2x2 on phones, 4x1 on sm+) */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 border border-[#E4E4DF] rounded-md bg-[#F8F8F6] overflow-hidden">
                     {[
                       { label: 'branch', value: repo.selected_branch },
                       { label: 'files', value: repo.stats.indexed_files },
                       { label: 'chunks', value: repo.stats.total_chunks },
                       { label: 'indexed', value: formatRelativeTime(repo.last_indexed_at) },
-                    ].map((st) => (
-                      <div key={st.label} className="px-2.5 py-2">
+                    ].map((st, sIdx) => (
+                      <div
+                        key={st.label}
+                        className={`px-2.5 py-2 border-[#E4E4DF] ${
+                          sIdx % 2 === 1 ? 'border-l' : 'sm:border-l sm:first:border-l-0'
+                        } ${sIdx >= 2 ? 'border-t sm:border-t-0' : ''}`}
+                      >
                         <p className="font-mono text-[9px] uppercase tracking-wider text-[#787872]">{st.label}</p>
                         <p className="mt-0.5 truncate font-mono text-xs font-medium text-[#171717]">
                           {st.value}

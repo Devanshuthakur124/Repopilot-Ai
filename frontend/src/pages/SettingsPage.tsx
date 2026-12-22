@@ -196,7 +196,7 @@ export const SettingsPage: React.FC = () => {
           <h2 className="text-sm font-semibold text-[#171717] flex items-center gap-2">
             <Activity className="h-4 w-4 stroke-[1.5] text-[#52524E]" /> Backend Diagnostics
           </h2>
-          <pre className="rounded-md bg-[#F8F8F6] border border-[#E4E4DF] p-4 font-mono text-[11px] leading-relaxed text-[#262624] overflow-x-auto">
+          <pre className="rounded-md bg-[#F8F8F6] border border-[#E4E4DF] p-3.5 sm:p-4 font-mono text-[11px] leading-relaxed text-[#262624] overflow-x-auto max-w-full">
             {JSON.stringify(health, null, 2)}
           </pre>
         </div>

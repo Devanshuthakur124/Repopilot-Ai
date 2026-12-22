@@ -70,18 +70,18 @@ export const LandingPage: React.FC = () => {
     <div className="min-h-screen bg-[#F8F8F6] text-[#171717]">
       {/* Navbar */}
       <header className="sticky top-0 z-20 border-b border-[#E4E4DF] bg-[#F8F8F6]/90 backdrop-blur-sm">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+        <div className="mx-auto flex h-14 sm:h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link to="/" className="flex items-center gap-2.5">
             <BrandMark />
             <span className="text-sm font-semibold tracking-tight text-[#171717]">
               RepoPilot <span className="font-mono text-[11px] font-normal text-[#787872]">AI</span>
             </span>
           </Link>
-          <div className="flex items-center gap-2">
-            <Link to="/login" className="btn-ghost text-xs">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <Link to="/login" className="btn-ghost text-xs px-2.5 sm:px-3">
               Sign in
             </Link>
-            <Link to="/register" className="btn-primary text-xs py-2 px-4">
+            <Link to="/register" className="btn-primary text-xs py-1.5 sm:py-2 px-3 sm:px-4">
               Get Started
               <ArrowRight className="h-3.5 w-3.5 stroke-[1.5]" />
             </Link>
@@ -93,20 +93,20 @@ export const LandingPage: React.FC = () => {
       <section className="relative overflow-hidden bg-hairline-grid border-b border-[#E4E4DF]">
         <MonoBlockTrail cellSize={48} className="z-0" />
 
-        <div className="mx-auto max-w-6xl px-6 pt-24 pb-20 lg:pt-32 lg:pb-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 pt-14 pb-12 sm:pt-24 sm:pb-20 lg:pt-32 lg:pb-24">
           <div className="max-w-4xl">
-            <div className="relative z-10 mb-8 inline-flex items-center gap-2 rounded-full border border-[#E4E4DF] bg-white px-3 py-1 font-mono text-[11px] text-[#52524E]">
+            <div className="relative z-10 mb-6 sm:mb-8 inline-flex items-center gap-2 rounded-full border border-[#E4E4DF] bg-white px-3 py-1 font-mono text-[10px] sm:text-[11px] text-[#52524E]">
               <span className="lime-dot" />
               Tree-sitter · Qdrant · Hybrid BM25 · Groq
             </div>
 
-            <h1 className="relative z-10 pointer-events-none mix-blend-difference text-5xl font-medium tracking-[-0.04em] text-white sm:text-6xl lg:text-7xl leading-[1.02]">
+            <h1 className="relative z-10 pointer-events-none mix-blend-difference text-4xl font-medium tracking-[-0.04em] text-white sm:text-6xl lg:text-7xl leading-[1.04]">
               Navigate Code.
               <br />
               <span className="text-white/55">Understand Everything.</span>
             </h1>
 
-            <p className="relative z-10 pointer-events-none mix-blend-difference mt-8 max-w-xl text-base leading-relaxed text-white/75">
+            <p className="relative z-10 pointer-events-none mix-blend-difference mt-6 sm:mt-8 max-w-xl text-sm sm:text-base leading-relaxed text-white/75">
               A minimal, code-aware intelligence platform for real GitHub repositories.
               Parse AST structure, index semantic chunks in Qdrant, run hybrid retrieval,
               and get answers grounded strictly in clickable file and line references.
@@ -116,7 +116,7 @@ export const LandingPage: React.FC = () => {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, ease: 'easeOut' }}
-              className="relative z-20 mt-10 flex flex-wrap items-center gap-3"
+              className="relative z-20 mt-8 sm:mt-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3"
             >
               <Link to="/register" className="btn-primary px-6 py-3 text-sm">
                 Open Workspace
@@ -131,7 +131,7 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* Numbered Architecture Pipeline */}
-      <section className="mx-auto max-w-6xl px-6 py-20">
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 py-12 sm:py-20">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div>
             <p className="section-kicker mb-2">Pipeline Architecture</p>
@@ -168,7 +168,7 @@ export const LandingPage: React.FC = () => {
 
       {/* Capabilities */}
       <section className="border-t border-[#E4E4DF] bg-white">
-        <div className="mx-auto max-w-6xl px-6 py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12 sm:py-20">
           <div className="mb-12 max-w-xl">
             <p className="section-kicker mb-2">Capabilities</p>
             <h2 className="text-3xl font-medium tracking-[-0.03em] text-[#171717]">
@@ -196,7 +196,7 @@ export const LandingPage: React.FC = () => {
 
       {/* Editorial CTA */}
       <section className="border-t border-[#E4E4DF] bg-[#F8F8F6]">
-        <div className="mx-auto max-w-6xl px-6 py-16 flex flex-wrap items-center justify-between gap-6">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12 sm:py-16 flex flex-wrap items-center justify-between gap-6">
           <div>
             <h2 className="text-2xl font-medium tracking-[-0.03em] text-[#171717]">
               Ready to index your first repository?

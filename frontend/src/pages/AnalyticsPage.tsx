@@ -137,12 +137,12 @@ export const AnalyticsPage: React.FC = () => {
             icon: Clock,
           },
         ].map(({ label, value, icon: Icon }) => (
-          <div key={label} className="border-r border-b border-[#E4E4DF] p-5">
-            <div className="flex items-center justify-between text-[#787872] text-xs">
-              <span>{label}</span>
-              <Icon className="h-3.5 w-3.5 stroke-[1.5]" />
+          <div key={label} className="border-r border-b border-[#E4E4DF] p-4 sm:p-5">
+            <div className="flex items-center justify-between text-[#787872] text-[11px] sm:text-xs gap-2">
+              <span className="truncate">{label}</span>
+              <Icon className="h-3.5 w-3.5 shrink-0 stroke-[1.5]" />
             </div>
-            <p className="mt-3 font-mono text-2xl font-medium tracking-tight text-[#171717]">{value}</p>
+            <p className="mt-2.5 sm:mt-3 font-mono text-xl sm:text-2xl font-medium tracking-tight text-[#171717]">{value}</p>
           </div>
         ))}
       </div>
@@ -239,7 +239,7 @@ export const AnalyticsPage: React.FC = () => {
             <p className="font-mono text-xs text-[#787872] py-8 text-center">No jobs yet.</p>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-xs">
+              <table className="w-full text-xs whitespace-nowrap">
                 <thead>
                   <tr className="border-b border-[#E4E4DF] text-left font-mono text-[10px] uppercase tracking-wider text-[#787872]">
                     <th className="py-2 pr-3 font-medium">Repository</th>
@@ -310,10 +310,10 @@ export const AnalyticsPage: React.FC = () => {
           value={evalJson}
           onChange={(e) => setEvalJson(e.target.value)}
           rows={5}
-          className="input-field font-mono text-xs bg-[#F8F8F6]"
+          className="input-field font-mono text-base sm:text-xs bg-[#F8F8F6]"
         />
 
-        <div className="flex flex-wrap items-center gap-4 text-xs">
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs">
           <select
             value={evalMode}
             onChange={(e) => setEvalMode(e.target.value as 'hybrid' | 'dense' | 'lexical')}
@@ -334,7 +334,7 @@ export const AnalyticsPage: React.FC = () => {
           <button
             disabled={runningEval || !selectedRepoId}
             onClick={handleRunEvaluation}
-            className="btn-primary text-xs ml-auto py-2"
+            className="btn-primary text-xs w-full sm:w-auto sm:ml-auto py-2"
           >
             {runningEval ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Play className="h-3.5 w-3.5 stroke-[1.5]" />}
             Run Evaluation
@@ -343,7 +343,7 @@ export const AnalyticsPage: React.FC = () => {
 
         {evalRuns.length > 0 && (
           <div className="overflow-x-auto pt-3 border-t border-[#E4E4DF]">
-            <table className="w-full text-xs font-mono">
+            <table className="w-full text-xs font-mono whitespace-nowrap">
               <thead>
                 <tr className="text-left text-[10px] uppercase tracking-wider text-[#787872] border-b border-[#E4E4DF]">
                   <th className="py-2 pr-3 font-medium">Mode</th>

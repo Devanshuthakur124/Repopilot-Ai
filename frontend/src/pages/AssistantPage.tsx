@@ -16,6 +16,8 @@ import {
   ChevronDown,
   ChevronUp,
   ArrowUpRight,
+  History,
+  X,
 } from 'lucide-react';
 import { chatApi, extractErrorMessage, streamChatMessage } from '../services/api';
 import { useRepositories } from '../context/RepoContext';
@@ -111,6 +113,7 @@ export const AssistantPage: React.FC = () => {
   const [useReranking, setUseReranking] = useState(true);
   const [languageFilter, setLanguageFilter] = useState('');
   const [showSettings, setShowSettings] = useState(false);
+  const [showSessionsMobile, setShowSessionsMobile] = useState(false);
 
   const [streaming, setStreaming] = useState(false);
   const [streamStage, setStreamStage] = useState<string | null>(null);
@@ -176,6 +179,7 @@ export const AssistantPage: React.FC = () => {
       setSessions((prev) => [created, ...prev]);
       setActiveSessionId(created.id);
       setMessages([]);
+      setShowSessionsMobile(false);
       return created.id;
     } catch (err) {
       setError(extractErrorMessage(err));
@@ -313,14 +317,37 @@ export const AssistantPage: React.FC = () => {
   }
 
   return (
-    <div className="mono-panel overflow-hidden grid grid-cols-1 lg:grid-cols-12 h-[calc(100vh-9.5rem)] min-h-[600px]">
-      {/* Sessions Sidebar */}
-      <div className="lg:col-span-3 flex flex-col border-b lg:border-b-0 lg:border-r border-[#E4E4DF] bg-[#F8F8F6]/60 overflow-hidden">
+    <div className="mono-panel overflow-hidden grid grid-cols-1 lg:grid-cols-12 h-[calc(100dvh-10.5rem)] lg:h-[calc(100vh-9.5rem)] min-h-[460px] lg:min-h-[600px] relative">
+      {/* Mobile Sessions Backdrop */}
+      {showSessionsMobile && (
+        <div
+          className="fixed inset-0 z-30 bg-[#171717]/20 backdrop-blur-[2px] lg:hidden"
+          onClick={() => setShowSessionsMobile(false)}
+        />
+      )}
+
+      {/* Sessions Sidebar (drawer on mobile, docked on lg+) */}
+      <div
+        className={`${
+          showSessionsMobile
+            ? 'fixed inset-y-0 left-0 z-40 w-72 max-w-[85vw] flex bg-white border-r border-[#E4E4DF] shadow-subtle'
+            : 'hidden'
+        } lg:static lg:z-auto lg:w-auto lg:max-w-none lg:flex lg:col-span-3 flex-col border-b lg:border-b-0 lg:border-r border-[#E4E4DF] lg:bg-[#F8F8F6]/60 overflow-hidden`}
+      >
         <div className="p-3 border-b border-[#E4E4DF] flex items-center justify-between gap-2">
           <span className="section-kicker">Sessions</span>
-          <button onClick={handleNewSession} className="btn-primary py-1 px-2.5 text-xs">
-            <Plus className="h-3 w-3 stroke-[1.75]" /> New
-          </button>
+          <div className="flex items-center gap-1.5">
+            <button onClick={handleNewSession} className="btn-primary py-1 px-2.5 text-xs">
+              <Plus className="h-3 w-3 stroke-[1.75]" /> New
+            </button>
+            <button
+              onClick={() => setShowSessionsMobile(false)}
+              aria-label="Close sessions drawer"
+              className="rounded-md p-1 text-[#787872] hover:bg-[#EFEFEB] lg:hidden"
+            >
+              <X className="h-4 w-4 stroke-[1.5]" />
+            </button>
+          </div>
         </div>
         <div className="flex-1 overflow-y-auto p-2 space-y-1">
           {sessions.length === 0 ? (
@@ -331,7 +358,10 @@ export const AssistantPage: React.FC = () => {
             sessions.map((sess) => (
               <div
                 key={sess.id}
-                onClick={() => setActiveSessionId(sess.id)}
+                onClick={() => {
+                  setActiveSessionId(sess.id);
+                  setShowSessionsMobile(false);
+                }}
                 className={`group flex items-center justify-between gap-2 rounded-md px-3 py-2 cursor-pointer transition-colors ${
                   activeSessionId === sess.id
                     ? 'bg-white border border-[#E4E4DF] text-[#171717]'
@@ -347,7 +377,7 @@ export const AssistantPage: React.FC = () => {
                     e.stopPropagation();
                     handleDeleteSession(sess.id);
                   }}
-                  className="opacity-0 group-hover:opacity-100 p-1 text-[#A3A39C] hover:text-[#B91C1C]"
+                  className="lg:opacity-0 lg:group-hover:opacity-100 p-1 text-[#A3A39C] hover:text-[#B91C1C]"
                 >
                   <Trash2 className="h-3.5 w-3.5 stroke-[1.5]" />
                 </button>
@@ -360,30 +390,38 @@ export const AssistantPage: React.FC = () => {
       {/* Chat Column */}
       <div className="lg:col-span-9 flex flex-col overflow-hidden bg-white">
         {/* Header */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4E4DF] px-5 py-3 bg-[#F8F8F6]/70">
-          <div className="flex items-center gap-2.5 min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4E4DF] px-3.5 sm:px-5 py-2.5 sm:py-3 bg-[#F8F8F6]/70">
+          <div className="flex items-center gap-2 min-w-0">
+            <button
+              type="button"
+              onClick={() => setShowSessionsMobile(true)}
+              aria-label="Open chat sessions"
+              className="btn-secondary text-xs py-1 px-2 lg:hidden shrink-0"
+            >
+              <History className="h-3.5 w-3.5 stroke-[1.5]" />
+            </button>
             <span className="lime-dot" />
-            <h1 className="text-xs font-semibold tracking-tight text-[#171717]">
+            <h1 className="text-xs font-semibold tracking-tight text-[#171717] shrink-0">
               AI Assistant
             </h1>
             {repo && (
-              <span className="truncate font-mono text-[11px] text-[#787872]">
+              <span className="hidden sm:inline truncate font-mono text-[11px] text-[#787872]">
                 / {repo.full_name}
               </span>
             )}
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1 sm:gap-1.5">
             <button
               onClick={() => setShowSettings((v) => !v)}
-              className={`btn-ghost text-xs py-1 px-2.5 ${showSettings ? 'bg-[#EFEFEB] text-[#171717]' : ''}`}
+              className={`btn-ghost text-xs py-1 px-2 sm:px-2.5 ${showSettings ? 'bg-[#EFEFEB] text-[#171717]' : ''}`}
             >
               <SlidersHorizontal className="h-3.5 w-3.5 stroke-[1.5]" />
-              Retrieval
+              <span className="hidden sm:inline">Retrieval</span>
             </button>
             {activeSessionId && messages.length > 0 && (
-              <button onClick={handleClearSession} className="btn-ghost text-xs py-1 px-2.5">
+              <button onClick={handleClearSession} className="btn-ghost text-xs py-1 px-2 sm:px-2.5">
                 <Eraser className="h-3.5 w-3.5 stroke-[1.5]" />
-                Clear
+                <span className="hidden sm:inline">Clear</span>
               </button>
             )}
           </div>
@@ -431,7 +469,7 @@ export const AssistantPage: React.FC = () => {
         )}
 
         {/* Messages */}
-        <div className="flex-1 overflow-y-auto px-5 py-6 sm:px-8 space-y-6">
+        <div className="flex-1 overflow-y-auto px-3.5 py-4 sm:px-8 sm:py-6 space-y-5 sm:space-y-6">
           {messages.length === 0 && !streaming && (
             <div className="max-w-xl mx-auto py-8 space-y-6">
               <div>
