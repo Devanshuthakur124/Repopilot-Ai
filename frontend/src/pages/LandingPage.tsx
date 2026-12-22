@@ -16,6 +16,7 @@ import {
 import { BrandMark } from '../components/AppLayout';
 import { MonoBlockTrail } from '../components/MonoBlockTrail';
 import { SiteFooter } from '../components/SiteFooter';
+import { WorkspacePreview } from '../components/WorkspacePreview';
 
 const PIPELINE_STEPS = [
   { num: '01', label: 'GitHub Ingestion', desc: 'Single-archive fetch + OAuth private repos', icon: GitBranch },
@@ -128,6 +129,20 @@ export const LandingPage: React.FC = () => {
             </motion.div>
           </div>
         </div>
+      </section>
+
+      {/* Interactive Product Preview */}
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 pt-14 sm:pt-20 pb-4">
+        <div className="mb-8 max-w-xl">
+          <p className="section-kicker mb-2">Product in Action</p>
+          <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.03em] text-[#171717]">
+            From question to exact cited lines.
+          </h2>
+          <p className="mt-2 text-sm text-[#666662]">
+            Explore real excerpts from RepoPilot AI&apos;s own codebase. Switch prompts or click any reference to jump right to the highlighted lines.
+          </p>
+        </div>
+        <WorkspacePreview />
       </section>
 
       {/* Numbered Architecture Pipeline */}
