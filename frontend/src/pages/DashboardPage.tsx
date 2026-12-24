@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   FolderGit2,
   FileCode2,
@@ -84,8 +85,14 @@ export const DashboardPage: React.FC = () => {
 
       {/* KPIs */}
       <div className="grid grid-cols-2 border-t border-l border-[#E4E4DF] lg:grid-cols-4 bg-white rounded-lg overflow-hidden">
-        {kpis.map(({ label, value, icon: Icon }) => (
-          <div key={label} className="border-r border-b border-[#E4E4DF] p-4 sm:p-6">
+        {kpis.map(({ label, value, icon: Icon }, i) => (
+          <motion.div
+            key={label}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25, delay: i * 0.04, ease: 'easeOut' }}
+            className="border-r border-b border-[#E4E4DF] p-4 sm:p-6 transition-colors hover:bg-[#F8F8F6]/70"
+          >
             <div className="flex items-center justify-between text-[#787872] gap-2">
               <span className="text-[11px] sm:text-xs font-medium truncate">{label}</span>
               <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 stroke-[1.5]" />
@@ -93,7 +100,7 @@ export const DashboardPage: React.FC = () => {
             <p className="mt-3 sm:mt-4 font-mono text-2xl sm:text-3xl font-medium tracking-tight text-[#171717]">
               {value.toLocaleString()}
             </p>
-          </div>
+          </motion.div>
         ))}
       </div>
 
@@ -127,8 +134,12 @@ export const DashboardPage: React.FC = () => {
           ) : (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {repositories.slice(0, 6).map((repo, idx) => (
-                <div
+                <motion.div
                   key={repo.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.24, delay: idx * 0.04, ease: 'easeOut' }}
+                  whileHover={{ y: -2 }}
                   className="group mono-panel-hover p-5 flex flex-col justify-between gap-4 relative"
                 >
                   {/* Minimal geometric corner index */}
@@ -163,7 +174,7 @@ export const DashboardPage: React.FC = () => {
                       </Link>
                     </div>
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           )}

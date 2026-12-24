@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   FolderGit2,
   Plus,
@@ -237,8 +238,12 @@ export const RepositoriesPage: React.FC = () => {
             const totalLangFiles = topLangs.reduce((sum, [, count]) => sum + count, 0) || 1;
             const isBusy = busyRepoId === repo.id;
             return (
-              <div
+              <motion.div
                 key={repo.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.24, delay: idx * 0.04, ease: 'easeOut' }}
+                whileHover={{ y: -2 }}
                 className="group mono-panel-hover p-6 flex flex-col justify-between gap-5 relative overflow-hidden"
               >
                 {/* Minimal geometric accent notch */}
@@ -389,7 +394,7 @@ export const RepositoriesPage: React.FC = () => {
                     </button>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { Loader2 } from 'lucide-react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { RepoProvider } from './context/RepoContext';
@@ -32,6 +33,7 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
 
 export const App: React.FC = () => {
   return (
+    <MotionConfig reducedMotion="user">
     <AuthProvider>
       <RepoProvider>
         <BrowserRouter>
@@ -65,6 +67,7 @@ export const App: React.FC = () => {
         </BrowserRouter>
       </RepoProvider>
     </AuthProvider>
+    </MotionConfig>
   );
 };
 

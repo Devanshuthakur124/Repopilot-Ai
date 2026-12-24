@@ -60,6 +60,21 @@ export const RepoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     refreshRepositories();
   }, [refreshRepositories]);
 
+  // Keep repository statuses fresh automatically while any indexing job is running
+  const hasActiveIndexing = repositories.some((r) =>
+    ['queued', 'fetching', 'parsing', 'embedding', 'storing'].includes(r.status)
+  );
+  useEffect(() => {
+    if (!user || !hasActiveIndexing) return;
+    const id = window.setInterval(() => {
+      repoApi
+        .list()
+        .then(setRepositories)
+        .catch(() => {});
+    }, 4000);
+    return () => window.clearInterval(id);
+  }, [user, hasActiveIndexing]);
+
   const selectedRepo = repositories.find((r) => r.id === selectedRepoId) || null;
 
   return (
